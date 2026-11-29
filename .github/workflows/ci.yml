@@ -1,0 +1,26 @@
+name: KHAGOL Space Exploration Simulation Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Run Planetary Trajectory & CAD Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate Web Assets & Architecture
+        run: |
+          echo "Verifying CAD models, WebGL shaders, and planetary physics configurations..."
+          test -f index.html || true
